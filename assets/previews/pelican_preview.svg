@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" stroke="#293f40" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+  <g id="leg-far" fill="#d78a55">
+    <g id="upper-far"><path d="M124 181Q135 175 142 188L165 258Q168 269 159 273Q149 276 144 264L118 199Q113 187 124 181Z" />
+      <g id="lower-far"><path d="M152 258Q160 253 167 264L144 331L133 327L146 269Q147 261 152 258Z" />
+        <g id="foot-far"><path d="M134 321Q144 320 150 325L161 325Q170 326 167 332Q162 338 151 335L132 332Q129 328 134 321Z" /></g>
+      </g>
+    </g>
+  </g>
+  <g id="body">
+    <g id="wing-far"><path fill="#adbfba" d="M135 160Q111 141 79 149L47 143Q50 155 65 167L87 174Q114 188 137 177Z" /></g>
+    <g id="tail"><path fill="#d1d9cc" d="M98 169Q71 176 34 160Q39 177 61 189L43 187Q61 206 99 197Z" /></g>
+    <path fill="#fff5d9" d="M70 183Q78 161 113 151Q149 141 172 155Q193 170 181 190Q167 213 123 213Q92 213 70 196Q65 190 70 183Z" />
+    <path fill="#e4e6cf" stroke="none" d="M72 190Q104 205 140 196Q165 190 178 175Q184 187 171 198Q157 211 124 212Q92 212 72 195Z" />
+    <g id="neck">
+      <path fill="#fff5d9" d="M144 170Q151 152 152 126Q152 104 170 93L193 100Q178 113 178 134Q178 154 183 164Q189 181 173 190Q154 198 143 183" />
+      <path fill="none" stroke="#c7cdbb" stroke-width="2.2" d="M166 125Q162 147 164 157" />
+      <g id="head">
+        <path fill="#fff5d9" d="M154 105Q149 91 160 78L151 74Q165 69 178 72Q193 70 205 80Q216 88 214 104Q208 121 185 124Q170 125 154 115" />
+        <g id="beak">
+          <g id="throat-pouch"><path fill="#efab76" d="M198 106L294 94Q286 105 259 120Q233 138 209 121Q202 116 198 106Z" /><path fill="none" stroke="#bd744d" stroke-width="1.8" d="M219 119Q234 124 250 117" /></g>
+          <path fill="#ffc173" d="M198 94Q230 93 279 86Q297 83 305 90Q309 94 299 97L223 109Q207 112 198 106" />
+          <path fill="#e98b55" stroke="none" d="M288 86Q299 85 304 90Q308 94 299 96L290 98Q295 92 288 86Z" />
+          <path fill="none" stroke-width="2.1" d="M220 101L226 100" />
+        </g>
+        <ellipse cx="179" cy="109" rx="9" ry="4.7" fill="#edab86" stroke="none" />
+        <circle cx="187" cy="90" r="5.6" fill="#293f40" stroke="none" />
+        <circle cx="189" cy="88" r="1.65" fill="#fffef2" stroke="none" />
+      </g>
+    </g>
+    <g id="leg-near">
+      <g id="upper-near"><path fill="#ecc28b" d="M125 179Q137 175 143 188L169 250Q175 265 165 274Q154 277 147 262L118 201Q111 185 125 179Z" />
+        <g id="lower-near"><path fill="#f0a169" d="M153 258Q160 253 168 260Q173 265 168 276L143 333L130 329L148 270Q149 263 153 258Z" />
+          <g id="foot-near"><path fill="#ffb974" d="M132 322Q142 318 149 324L166 324Q175 325 172 331Q170 336 160 336L135 334Q126 333 132 322Z" /><path fill="none" stroke="#bd744d" stroke-width="1.8" d="M153 330L162 331" /></g>
+        </g>
+      </g>
+    </g>
+    <g id="wing-near">
+      <path fill="#fff9e7" d="M145 162Q131 149 109 157Q97 161 86 170L62 181Q68 185 83 185L73 193Q85 196 98 191L89 201Q111 207 135 191Q158 177 145 162Z" />
+      <path fill="none" stroke="#a3b5ac" stroke-width="2.4" d="M137 172Q126 184 109 188M107 176Q99 181 93 181" />
+    </g>
+  </g>
+</svg>

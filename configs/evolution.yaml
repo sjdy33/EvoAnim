@@ -1,0 +1,11 @@
+baseline_samples: 10
+candidate_samples: 4
+min_repeat_defects: 3
+max_rounds: 1
+max_model_calls: 60
+generation_retries: 2
+render_retries: 1
+evaluation_retries: 1
+minimum_score_gain: 2.0
+minimum_metric_gain: 0.01
+minimum_win_rate: 0.6

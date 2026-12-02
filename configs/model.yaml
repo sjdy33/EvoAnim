@@ -1,0 +1,15 @@
+generator:
+  url: http://localhost:8080/v1/chat/completions
+  model: Qwen3-4B-Q4_K_M
+  context_length: 16384
+  max_tokens: 4096
+  timeout_seconds: 90
+  temperature: 0.35
+evaluator:
+  url: ""
+  model: ""
+  timeout_seconds: 100
+  max_tokens: 2048
+  input_mode: images
+  frame_count: 6
+  video_content_type: video_url

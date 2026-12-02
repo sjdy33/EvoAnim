@@ -1,0 +1,228 @@
+{
+  "asset_id": "bicycle.side.v1",
+  "version": "1.0.0",
+  "viewBox": [
+    0,
+    0,
+    400,
+    360
+  ],
+  "parts": {
+    "rear-wheel": {
+      "id": "rear-wheel",
+      "parent": null,
+      "pivot": [
+        74,
+        246
+      ],
+      "z_index": 0
+    },
+    "rear-tire": {
+      "id": "rear-tire",
+      "parent": "rear-wheel",
+      "pivot": [
+        74,
+        246
+      ],
+      "z_index": 0
+    },
+    "rear-rim": {
+      "id": "rear-rim",
+      "parent": "rear-wheel",
+      "pivot": [
+        74,
+        246
+      ],
+      "z_index": 1
+    },
+    "rear-spokes": {
+      "id": "rear-spokes",
+      "parent": "rear-wheel",
+      "pivot": [
+        74,
+        246
+      ],
+      "z_index": 2
+    },
+    "rear-hub": {
+      "id": "rear-hub",
+      "parent": "rear-wheel",
+      "pivot": [
+        74,
+        246
+      ],
+      "z_index": 3
+    },
+    "front-wheel": {
+      "id": "front-wheel",
+      "parent": null,
+      "pivot": [
+        294,
+        246
+      ],
+      "z_index": 1
+    },
+    "front-tire": {
+      "id": "front-tire",
+      "parent": "front-wheel",
+      "pivot": [
+        294,
+        246
+      ],
+      "z_index": 0
+    },
+    "front-rim": {
+      "id": "front-rim",
+      "parent": "front-wheel",
+      "pivot": [
+        294,
+        246
+      ],
+      "z_index": 1
+    },
+    "front-spokes": {
+      "id": "front-spokes",
+      "parent": "front-wheel",
+      "pivot": [
+        294,
+        246
+      ],
+      "z_index": 2
+    },
+    "front-hub": {
+      "id": "front-hub",
+      "parent": "front-wheel",
+      "pivot": [
+        294,
+        246
+      ],
+      "z_index": 3
+    },
+    "chain": {
+      "id": "chain",
+      "parent": null,
+      "pivot": [
+        178,
+        246
+      ],
+      "z_index": 2
+    },
+    "frame": {
+      "id": "frame",
+      "parent": null,
+      "pivot": [
+        178,
+        246
+      ],
+      "z_index": 3
+    },
+    "seat": {
+      "id": "seat",
+      "parent": null,
+      "pivot": [
+        151,
+        141
+      ],
+      "z_index": 4
+    },
+    "handlebar": {
+      "id": "handlebar",
+      "parent": null,
+      "pivot": [
+        254,
+        151
+      ],
+      "z_index": 5
+    },
+    "crank": {
+      "id": "crank",
+      "parent": null,
+      "pivot": [
+        178,
+        246
+      ],
+      "z_index": 6
+    },
+    "crank-arm": {
+      "id": "crank-arm",
+      "parent": "crank",
+      "pivot": [
+        178,
+        246
+      ],
+      "z_index": 0
+    },
+    "pedal-left": {
+      "id": "pedal-left",
+      "parent": "crank",
+      "pivot": [
+        155,
+        246
+      ],
+      "z_index": 1
+    },
+    "pedal-right": {
+      "id": "pedal-right",
+      "parent": "crank",
+      "pivot": [
+        201,
+        246
+      ],
+      "z_index": 2
+    }
+  },
+  "joints": {},
+  "anchors": {
+    "seat": {
+      "part": "seat",
+      "point": [
+        151,
+        141
+      ]
+    },
+    "crank": {
+      "part": "crank",
+      "point": [
+        178,
+        246
+      ]
+    },
+    "pedal-left": {
+      "part": "pedal-left",
+      "point": [
+        155,
+        246
+      ]
+    },
+    "pedal-right": {
+      "part": "pedal-right",
+      "point": [
+        201,
+        246
+      ]
+    },
+    "front-axle": {
+      "part": "front-wheel",
+      "point": [
+        294,
+        246
+      ]
+    },
+    "rear-axle": {
+      "part": "rear-wheel",
+      "point": [
+        74,
+        246
+      ]
+    }
+  },
+  "supported_motions": [
+    "translate",
+    "rotate",
+    "scale",
+    "roll_with_translation",
+    "pedal_cycle",
+    "pin",
+    "follow_path"
+  ]
+}

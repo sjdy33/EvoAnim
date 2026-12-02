@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "patch_id": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 64,
+      "pattern": "^patch_[a-z0-9]+$"
+    },
+    "operation": {
+      "enum": [
+        "add"
+      ]
+    },
+    "section": {
+      "enum": [
+        "Scene Planning",
+        "Vehicle Animation"
+      ]
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 420
+    },
+    "evidence_ids": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 200,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 100,
+        "pattern": "^[a-zA-Z0-9_-]+$"
+      }
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 420
+    },
+    "expected_metric": {
+      "enum": [
+        "foot_contact_rate",
+        "seated_rate",
+        "wheel_rotation_error",
+        "rightward_displacement",
+        "in_frame_rate",
+        "crank_turns"
+      ]
+    },
+    "regression_risks": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 180
+      }
+    }
+  },
+  "required": [
+    "patch_id",
+    "operation",
+    "section",
+    "rule",
+    "evidence_ids",
+    "hypothesis",
+    "expected_metric",
+    "regression_risks"
+  ],
+  "additionalProperties": false
+}

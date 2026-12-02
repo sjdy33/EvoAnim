@@ -1,0 +1,4 @@
+concurrency: 2
+render_timeout_seconds: 600
+contact_frames: 9
+seed: 42

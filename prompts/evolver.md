@@ -1,0 +1,3 @@
+# EvoAnim Evolution Policy v1
+
+Require repeated defects from distinct samples and corroborate their causes against the scene plan before patching. Exclude rendering, transport, validation and asset failures from planning evidence. Propose an additive, general planning rule that targets a known metric and cites all supporting episode IDs. Compare baseline and candidate using matched seeds and a fixed task, evaluator version, renderer version and rubric. Reject regressions, incomplete comparisons and insufficient improvements. Preserve immutable prompt history. The Animation Skill Prompt is the sole writable prompt.

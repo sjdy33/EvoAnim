@@ -1,0 +1,773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "evoanim.scene.v1"
+    },
+    "canvas": {
+      "$ref": "#/$defs/canvas"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constraint"
+      },
+      "minItems": 0,
+      "maxItems": 24
+    },
+    "motions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/motion"
+      },
+      "minItems": 0,
+      "maxItems": 80
+    },
+    "camera": {
+      "$ref": "#/$defs/camera"
+    }
+  },
+  "required": [
+    "version",
+    "canvas",
+    "entities",
+    "constraints",
+    "motions",
+    "camera"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -8192,
+        "maximum": 8192
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "offset": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -256,
+        "maximum": 256
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "transform": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -8192,
+          "maximum": 8192
+        },
+        "y": {
+          "type": "number",
+          "minimum": -8192,
+          "maximum": 8192
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -36000,
+          "maximum": 36000
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 5
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/id"
+        },
+        "part": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "entity"
+      ],
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "$ref": "#/$defs/id"
+        },
+        "anchor": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "entity",
+        "anchor"
+      ],
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "asset_ref": {
+          "enum": [
+            "pelican.side.v1",
+            "bicycle.side.v1"
+          ]
+        },
+        "transform": {
+          "$ref": "#/$defs/transform"
+        },
+        "z_index": {
+          "type": "integer",
+          "minimum": -32,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "id",
+        "asset_ref",
+        "transform",
+        "z_index"
+      ],
+      "additionalProperties": false
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 320,
+          "maximum": 1920,
+          "multipleOf": 2
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 1080,
+          "multipleOf": 2
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 60
+        },
+        "duration_frames": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1440
+        },
+        "background": {
+          "anyOf": [
+            {
+              "const": "promenade"
+            },
+            {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "duration_frames",
+        "background"
+      ],
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -1920,
+          "maximum": 1920
+        },
+        "y": {
+          "type": "number",
+          "minimum": -1080,
+          "maximum": 1080
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "ease": {
+      "enum": [
+        "linear",
+        "smooth"
+      ]
+    },
+    "angleKeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "value": {
+            "type": "number",
+            "minimum": -36000,
+            "maximum": 36000
+          }
+        },
+        "required": [
+          "frame",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 32
+    },
+    "scalarKeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "value": {
+            "type": "number",
+            "minimum": -8192,
+            "maximum": 8192
+          }
+        },
+        "required": [
+          "frame",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 32
+    },
+    "constraint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "attach"
+            },
+            "source": {
+              "$ref": "#/$defs/anchor"
+            },
+            "destination": {
+              "$ref": "#/$defs/anchor"
+            },
+            "offset": {
+              "$ref": "#/$defs/offset"
+            }
+          },
+          "required": [
+            "type",
+            "source",
+            "destination"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pin"
+            },
+            "source": {
+              "$ref": "#/$defs/anchor"
+            },
+            "point": {
+              "$ref": "#/$defs/point"
+            }
+          },
+          "required": [
+            "type",
+            "source",
+            "point"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "two_bone_ik"
+            },
+            "rider": {
+              "$ref": "#/$defs/id"
+            },
+            "side": {
+              "enum": [
+                "near",
+                "far"
+              ]
+            },
+            "destination": {
+              "$ref": "#/$defs/anchor"
+            },
+            "bend": {
+              "enum": [
+                1,
+                -1
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "rider",
+            "side",
+            "destination"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pedal_ik"
+            },
+            "rider": {
+              "$ref": "#/$defs/id"
+            },
+            "bicycle": {
+              "$ref": "#/$defs/id"
+            },
+            "bend": {
+              "enum": [
+                1,
+                -1
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "rider",
+            "bicycle"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "motion": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "translate"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "from": {
+              "$ref": "#/$defs/point"
+            },
+            "to": {
+              "$ref": "#/$defs/point"
+            },
+            "ease": {
+              "$ref": "#/$defs/ease"
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "rotate"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "from": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "to": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            },
+            "ease": {
+              "$ref": "#/$defs/ease"
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "scale"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "from": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 5
+            },
+            "to": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 5
+            },
+            "ease": {
+              "$ref": "#/$defs/ease"
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "oscillate"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "channel": {
+              "enum": [
+                "x",
+                "y",
+                "rotation"
+              ]
+            },
+            "amplitude": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 16
+            },
+            "period": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 1440
+            },
+            "phase": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "channel",
+            "amplitude",
+            "period"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "keyframe"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "channel": {
+              "enum": [
+                "x",
+                "y",
+                "rotation",
+                "scale"
+              ]
+            },
+            "keys": {
+              "$ref": "#/$defs/scalarKeys"
+            },
+            "ease": {
+              "$ref": "#/$defs/ease"
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "channel",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "follow_path"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/point"
+              },
+              "minItems": 2,
+              "maxItems": 32
+            },
+            "ease": {
+              "$ref": "#/$defs/ease"
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "points"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "roll_with_translation"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "radius": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 300
+            },
+            "initial": {
+              "type": "number",
+              "minimum": -36000,
+              "maximum": 36000
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "radius"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pose_cycle"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "period": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 1440
+            },
+            "keys": {
+              "$ref": "#/$defs/angleKeys"
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "period",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "pedal_cycle"
+            },
+            "target": {
+              "$ref": "#/$defs/target"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1439
+            },
+            "period": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 1440
+            },
+            "phase": {
+              "type": "number",
+              "minimum": -360,
+              "maximum": 360
+            }
+          },
+          "required": [
+            "type",
+            "target",
+            "start",
+            "end",
+            "period"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

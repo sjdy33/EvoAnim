@@ -1,0 +1,164 @@
+{
+  "version": "evoanim.scene.v1",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "duration_frames": 192,
+    "background": "promenade"
+  },
+  "entities": [
+    {
+      "id": "bike",
+      "asset_ref": "bicycle.side.v1",
+      "transform": {
+        "x": 16,
+        "y": 184,
+        "scale": 1.25
+      },
+      "z_index": 1
+    },
+    {
+      "id": "rider",
+      "asset_ref": "pelican.side.v1",
+      "transform": {
+        "scale": 1.25
+      },
+      "z_index": 2
+    }
+  ],
+  "constraints": [
+    {
+      "type": "attach",
+      "source": {
+        "entity": "rider",
+        "anchor": "pelvis"
+      },
+      "destination": {
+        "entity": "bike",
+        "anchor": "seat"
+      },
+      "offset": [
+        0,
+        -17.5
+      ]
+    },
+    {
+      "type": "pedal_ik",
+      "rider": "rider",
+      "bicycle": "bike"
+    }
+  ],
+  "motions": [
+    {
+      "type": "translate",
+      "target": {
+        "entity": "bike"
+      },
+      "start": 0,
+      "end": 191,
+      "from": [
+        16,
+        184
+      ],
+      "to": [
+        813,
+        184
+      ]
+    },
+    {
+      "type": "roll_with_translation",
+      "target": {
+        "entity": "bike",
+        "part": "rear-wheel"
+      },
+      "start": 0,
+      "end": 191,
+      "radius": 60
+    },
+    {
+      "type": "roll_with_translation",
+      "target": {
+        "entity": "bike",
+        "part": "front-wheel"
+      },
+      "start": 0,
+      "end": 191,
+      "radius": 60
+    },
+    {
+      "type": "pedal_cycle",
+      "target": {
+        "entity": "bike",
+        "part": "crank"
+      },
+      "start": 0,
+      "end": 191,
+      "period": 46,
+      "phase": 24
+    },
+    {
+      "type": "oscillate",
+      "target": {
+        "entity": "rider"
+      },
+      "start": 0,
+      "end": 191,
+      "channel": "y",
+      "amplitude": 1,
+      "period": 23
+    },
+    {
+      "type": "oscillate",
+      "target": {
+        "entity": "rider",
+        "part": "head"
+      },
+      "start": 0,
+      "end": 191,
+      "channel": "rotation",
+      "amplitude": 2.5,
+      "period": 46,
+      "phase": 38
+    },
+    {
+      "type": "oscillate",
+      "target": {
+        "entity": "rider",
+        "part": "wing-near"
+      },
+      "start": 0,
+      "end": 191,
+      "channel": "rotation",
+      "amplitude": 3,
+      "period": 46
+    },
+    {
+      "type": "oscillate",
+      "target": {
+        "entity": "rider",
+        "part": "wing-far"
+      },
+      "start": 0,
+      "end": 191,
+      "channel": "rotation",
+      "amplitude": 2,
+      "period": 46,
+      "phase": 32
+    },
+    {
+      "type": "oscillate",
+      "target": {
+        "entity": "rider",
+        "part": "tail"
+      },
+      "start": 0,
+      "end": 191,
+      "channel": "rotation",
+      "amplitude": 2,
+      "period": 23,
+      "phase": 60
+    }
+  ],
+  "camera": {}
+}

@@ -1,0 +1,235 @@
+{
+  "asset_id": "pelican.side.v1",
+  "version": "1.0.0",
+  "viewBox": [
+    0,
+    0,
+    400,
+    360
+  ],
+  "parts": {
+    "leg-far": {
+      "id": "leg-far",
+      "parent": null,
+      "pivot": [
+        130,
+        191
+      ],
+      "z_index": 0
+    },
+    "upper-far": {
+      "id": "upper-far",
+      "parent": "leg-far",
+      "pivot": [
+        130,
+        191
+      ],
+      "z_index": 0
+    },
+    "lower-far": {
+      "id": "lower-far",
+      "parent": "upper-far",
+      "pivot": [
+        159,
+        261
+      ],
+      "z_index": 0
+    },
+    "foot-far": {
+      "id": "foot-far",
+      "parent": "lower-far",
+      "pivot": [
+        138,
+        329
+      ],
+      "z_index": 0
+    },
+    "body": {
+      "id": "body",
+      "parent": null,
+      "pivot": [
+        130,
+        191
+      ],
+      "z_index": 1
+    },
+    "wing-far": {
+      "id": "wing-far",
+      "parent": "body",
+      "pivot": [
+        124,
+        163
+      ],
+      "z_index": 0
+    },
+    "tail": {
+      "id": "tail",
+      "parent": "body",
+      "pivot": [
+        91,
+        181
+      ],
+      "z_index": 1
+    },
+    "neck": {
+      "id": "neck",
+      "parent": "body",
+      "pivot": [
+        161,
+        170
+      ],
+      "z_index": 2
+    },
+    "head": {
+      "id": "head",
+      "parent": "neck",
+      "pivot": [
+        174,
+        102
+      ],
+      "z_index": 0
+    },
+    "beak": {
+      "id": "beak",
+      "parent": "head",
+      "pivot": [
+        199,
+        100
+      ],
+      "z_index": 0
+    },
+    "throat-pouch": {
+      "id": "throat-pouch",
+      "parent": "beak",
+      "pivot": [
+        208,
+        108
+      ],
+      "z_index": 0
+    },
+    "leg-near": {
+      "id": "leg-near",
+      "parent": "body",
+      "pivot": [
+        130,
+        191
+      ],
+      "z_index": 3
+    },
+    "upper-near": {
+      "id": "upper-near",
+      "parent": "leg-near",
+      "pivot": [
+        130,
+        191
+      ],
+      "z_index": 0
+    },
+    "lower-near": {
+      "id": "lower-near",
+      "parent": "upper-near",
+      "pivot": [
+        159,
+        261
+      ],
+      "z_index": 0
+    },
+    "foot-near": {
+      "id": "foot-near",
+      "parent": "lower-near",
+      "pivot": [
+        138,
+        329
+      ],
+      "z_index": 0
+    },
+    "wing-near": {
+      "id": "wing-near",
+      "parent": "body",
+      "pivot": [
+        135,
+        166
+      ],
+      "z_index": 4
+    }
+  },
+  "joints": {
+    "head": {
+      "part": "head",
+      "min": -22,
+      "max": 22
+    },
+    "wing-near": {
+      "part": "wing-near",
+      "min": -32,
+      "max": 32
+    },
+    "wing-far": {
+      "part": "wing-far",
+      "min": -32,
+      "max": 32
+    }
+  },
+  "anchors": {
+    "pelvis": {
+      "part": "body",
+      "point": [
+        130,
+        191
+      ]
+    },
+    "hip-near": {
+      "part": "upper-near",
+      "point": [
+        130,
+        191
+      ]
+    },
+    "hip-far": {
+      "part": "upper-far",
+      "point": [
+        130,
+        191
+      ]
+    },
+    "knee-near": {
+      "part": "lower-near",
+      "point": [
+        159,
+        261
+      ]
+    },
+    "knee-far": {
+      "part": "lower-far",
+      "point": [
+        159,
+        261
+      ]
+    },
+    "foot-near": {
+      "part": "foot-near",
+      "point": [
+        138,
+        329
+      ]
+    },
+    "foot-far": {
+      "part": "foot-far",
+      "point": [
+        138,
+        329
+      ]
+    }
+  },
+  "supported_motions": [
+    "translate",
+    "rotate",
+    "scale",
+    "oscillate",
+    "pose_cycle",
+    "two_bone_ik",
+    "pedal_ik",
+    "attach",
+    "pin"
+  ]
+}

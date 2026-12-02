@@ -1,0 +1,38 @@
+name: EvoAnim checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -e "./backend[dev]"
+      - run: python scripts/build_assets.py --check
+      - run: python -m pytest backend
+      - run: python -m mypy backend/evoanim
+  renderer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: renderer/package-lock.json
+      - run: npm ci
+        working-directory: renderer
+      - run: npm run typecheck
+        working-directory: renderer
+      - run: npm test
+        working-directory: renderer
+      - run: npm run build
+        working-directory: renderer
